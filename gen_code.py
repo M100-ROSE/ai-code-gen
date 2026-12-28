@@ -2,6 +2,7 @@
 """CLI para gerar código a partir de uma descrição natural usando a API da OpenAI."""
 
 import argparse
+import os
 import sys
 
 import openai
@@ -30,8 +31,11 @@ def main():
     parser.add_argument("--output", help="Caminho do arquivo para salvar o código gerado.")
     args = parser.parse_args()
 
-    api_key = args.output  # placeholder; o chave deve ser obtido de outra forma
-    # Em produção, usar variáveis de ambiente: OPENAI_API_KEY
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
+        print("Erro: variável de ambiente OPENAI_API_KEY não definida.", file=sys.stderr)
+        sys.exit(1)
+
     try:
         codigo = gerar_codigo(args.prompt, args.lang, api_key)
     except Exception as e:
